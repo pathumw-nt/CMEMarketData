@@ -1,0 +1,43 @@
+{
+    "TransactTime": 1796015825361484153,
+    "MatchEventIndicator": [
+        "LastQuoteMsg"
+    ],
+    "NoMDEntries": [
+        {
+            "MDEntryPx": {
+                "mantissa": 59970000000000
+            },
+            "MDEntrySize": 6,
+            "SecurityID": 959,
+            "RptSeq": 1167487,
+            "NumberOfOrders": 6,
+            "MDPriceLevel": 2,
+            "MDUpdateAction": "Change",
+            "MDEntryType": "Bid",
+            "TradeableSize": "None"
+        },
+        {
+            "MDEntryPx": {
+                "mantissa": 59965000000000
+            },
+            "MDEntrySize": 8,
+            "SecurityID": 959,
+            "RptSeq": 1167488,
+            "NumberOfOrders": 8,
+            "MDPriceLevel": 3,
+            "MDUpdateAction": "Change",
+            "MDEntryType": "Bid",
+            "TradeableSize": "None"
+        }
+    ],
+    "NoOrderIDEntries": [
+        {
+            "OrderID": 6886620695207,
+            "MDOrderPriority": 118225572051,
+            "MDDisplayQty": 1,
+            "ReferenceID": 2,
+            "OrderUpdateAction": "Update"
+        }
+    ]
+}

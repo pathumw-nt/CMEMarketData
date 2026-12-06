@@ -1,0 +1,120 @@
+{
+    "LastMsgSeqNumProcessed": 511339,
+    "TotNumReports": 1544,
+    "SecurityID": 42005401,
+    "RptSeq": 820,
+    "TransactTime": 1796178854160199565,
+    "LastUpdateTime": 1796160981107301365,
+    "TradeDate": 20789,
+    "MDSecurityTradingStatus": "ReadyToTrade",
+    "HighLimitPrice": {
+        "mantissa": 186200000000000
+    },
+    "LowLimitPrice": {
+        "mantissa": 178200000000000
+    },
+    "MaxPriceVariation": {
+        "mantissa": 3000000000000
+    },
+    "NoMDEntries": [
+        {
+            "MDEntryPx": {
+                "mantissa": 178000000000000
+            },
+            "MDEntrySize": 1,
+            "NumberOfOrders": 1,
+            "MDPriceLevel": 1,
+            "TradingReferenceDate": "None",
+            "OpenCloseSettlFlag": "None",
+            "SettlPriceType": [
+                "NullValue"
+            ],
+            "MDEntryType": "Bid"
+        },
+        {
+            "MDEntryPx": {
+                "mantissa": 170000000000000
+            },
+            "MDEntrySize": 5,
+            "NumberOfOrders": 1,
+            "MDPriceLevel": 2,
+            "TradingReferenceDate": "None",
+            "OpenCloseSettlFlag": "None",
+            "SettlPriceType": [
+                "NullValue"
+            ],
+            "MDEntryType": "Bid"
+        },
+        {
+            "MDEntryPx": {
+                "mantissa": 165000000000000
+            },
+            "MDEntrySize": 6,
+            "NumberOfOrders": 2,
+            "MDPriceLevel": 3,
+            "TradingReferenceDate": "None",
+            "OpenCloseSettlFlag": "None",
+            "SettlPriceType": [
+                "NullValue"
+            ],
+            "MDEntryType": "Bid"
+        },
+        {
+            "MDEntryPx": {
+                "mantissa": 183275000000000
+            },
+            "MDEntrySize": 1,
+            "NumberOfOrders": "None",
+            "MDPriceLevel": 1,
+            "TradingReferenceDate": "None",
+            "OpenCloseSettlFlag": "None",
+            "SettlPriceType": [
+                "NullValue"
+            ],
+            "MDEntryType": "ImpliedOffer"
+        },
+        {
+            "MDEntryPx": {
+                "mantissa": "None"
+            },
+            "MDEntrySize": 3,
+            "NumberOfOrders": "None",
+            "MDPriceLevel": "None",
+            "TradingReferenceDate": 20788,
+            "OpenCloseSettlFlag": "None",
+            "SettlPriceType": [
+                "NullValue"
+            ],
+            "MDEntryType": "ClearedVolume"
+        },
+        {
+            "MDEntryPx": {
+                "mantissa": "None"
+            },
+            "MDEntrySize": 442,
+            "NumberOfOrders": "None",
+            "MDPriceLevel": "None",
+            "TradingReferenceDate": 20788,
+            "OpenCloseSettlFlag": "None",
+            "SettlPriceType": [
+                "NullValue"
+            ],
+            "MDEntryType": "OpenInterest"
+        },
+        {
+            "MDEntryPx": {
+                "mantissa": 182200000000000
+            },
+            "MDEntrySize": "None",
+            "NumberOfOrders": "None",
+            "MDPriceLevel": "None",
+            "TradingReferenceDate": 20788,
+            "OpenCloseSettlFlag": "None",
+            "SettlPriceType": [
+                "FinalDaily",
+                "Actual"
+            ],
+            "MDEntryType": "SettlementPrice"
+        }
+    ]
+}

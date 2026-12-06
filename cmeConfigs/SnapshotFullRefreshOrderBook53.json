@@ -1,0 +1,433 @@
+{
+    "LastMsgSeqNumProcessed": 20504850,
+    "TotNumReports": 15,
+    "SecurityID": 10252,
+    "NoChunks": 150,
+    "CurrentChunk": 14,
+    "TransactTime": 1796121747743028627,
+    "NoMDEntries": [
+        {
+            "OrderID": 6418130327558,
+            "MDOrderPriority": 22556920682,
+            "MDEntryPx": {
+                "mantissa": 738875000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130241271,
+            "MDOrderPriority": 22556930304,
+            "MDEntryPx": {
+                "mantissa": 737825000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418113400154,
+            "MDOrderPriority": 22536493642,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 5,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327460,
+            "MDOrderPriority": 22556920556,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418118590284,
+            "MDOrderPriority": 22542894622,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 3,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327461,
+            "MDOrderPriority": 22556920557,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418118816323,
+            "MDOrderPriority": 22543175666,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327464,
+            "MDOrderPriority": 22556920560,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418118822636,
+            "MDOrderPriority": 22543176012,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327466,
+            "MDOrderPriority": 22556920562,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418118822183,
+            "MDOrderPriority": 22543176938,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327481,
+            "MDOrderPriority": 22556920577,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418119073608,
+            "MDOrderPriority": 22543372620,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327486,
+            "MDOrderPriority": 22556920582,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 2,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418120790931,
+            "MDOrderPriority": 22545528995,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327495,
+            "MDOrderPriority": 22556920591,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418120791485,
+            "MDOrderPriority": 22545529634,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327497,
+            "MDOrderPriority": 22556920593,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418125566972,
+            "MDOrderPriority": 22551249927,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327509,
+            "MDOrderPriority": 22556920613,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418128784257,
+            "MDOrderPriority": 22555013962,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327515,
+            "MDOrderPriority": 22556920620,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129301600,
+            "MDOrderPriority": 22555670301,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327619,
+            "MDOrderPriority": 22556920772,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 2,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129334579,
+            "MDOrderPriority": 22555709828,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130237647,
+            "MDOrderPriority": 22556920790,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 3,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129819386,
+            "MDOrderPriority": 22556308792,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 3,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130233834,
+            "MDOrderPriority": 22556920863,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129820017,
+            "MDOrderPriority": 22556309597,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 3,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130333006,
+            "MDOrderPriority": 22556927345,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129296567,
+            "MDOrderPriority": 22556311560,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 3,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418129323008,
+            "MDOrderPriority": 22556927347,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129833560,
+            "MDOrderPriority": 22556326985,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418129323009,
+            "MDOrderPriority": 22556927349,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129879361,
+            "MDOrderPriority": 22556383239,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 2,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130333007,
+            "MDOrderPriority": 22556927350,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129879362,
+            "MDOrderPriority": 22556383240,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 3,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130333068,
+            "MDOrderPriority": 22556927433,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418129879422,
+            "MDOrderPriority": 22556383314,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 3,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130342686,
+            "MDOrderPriority": 22556939071,
+            "MDEntryPx": {
+                "mantissa": 737800000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418130101303,
+            "MDOrderPriority": 22556649171,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 2,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327374,
+            "MDOrderPriority": 22556920441,
+            "MDEntryPx": {
+                "mantissa": 737775000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418130316309,
+            "MDOrderPriority": 22556907328,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327380,
+            "MDOrderPriority": 22556920449,
+            "MDEntryPx": {
+                "mantissa": 737775000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418130327628,
+            "MDOrderPriority": 22556920791,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Offer"
+        },
+        {
+            "OrderID": 6418130327381,
+            "MDOrderPriority": 22556920450,
+            "MDEntryPx": {
+                "mantissa": 737775000000000
+            },
+            "MDDisplayQty": 1,
+            "MDEntryType": "Bid"
+        },
+        {
+            "OrderID": 6418130328747,
+            "MDOrderPriority": 22556922174,
+            "MDEntryPx": {
+                "mantissa": 738900000000000
+            },
+            "MDDisplayQty": 2,
+            "MDEntryType": "Offer"
+        }
+    ]
+}

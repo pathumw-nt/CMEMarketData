@@ -1,0 +1,3 @@
+# Runtime dependencies for cmeReadMessagesSnapshot.py
+xmltodict == 0.14.2
+sbe == 0.4.3

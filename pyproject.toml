@@ -1,0 +1,36 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+exclude = ["dist/", "build/", "*.pyi"]
+
+[tool.ruff.lint]
+# Phase 1: real bugs and semantic errors only — no formatting/whitespace noise.
+# N (naming) rules intentionally excluded — this follows ntc-scripts' camelCase convention
+#
+# Rule groups selected:
+#   F    - pyflakes: undefined names, shadowed builtins, redefined symbols, etc.
+#   E7xx - pycodestyle semantic errors: == None/True/False, ambiguous names, bare except
+#   E9xx - pycodestyle runtime/syntax errors: SyntaxError, IOError, etc.
+#
+# Intentionally excluded for now (too noisy, purely cosmetic):
+#   E1xx - indentation style
+#   E2xx - whitespace around operators and in expressions
+#   E3xx - blank lines between functions/classes
+#   E4xx - import ordering (E402 already ignored everywhere)
+#   W    - trailing whitespace, tabs, missing newlines, etc.
+select = [
+    "F",    # pyflakes: undefined names, shadowed builtins, redefined symbols
+    "E7",   # pycodestyle semantic: == None/True/False, ambiguous names, bare except
+    "E9",   # pycodestyle runtime: SyntaxError, IOError, etc.
+]
+ignore = [
+    "F401",  # unused import — many are intentional re-exports via __init__.py
+    "E402",  # module-level import not at top — common pattern in this codebase
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["F811", "F841"]  # redefined names and local vars common in test fixtures
