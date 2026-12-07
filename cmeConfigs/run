@@ -1,0 +1,70 @@
+source /Users/pathum.wijethunge/Projects/ntc-scripts/.venv/bin/activate
+cd /Users/pathum.wijethunge/Projects/ntc-scripts/tradesys/exchanges/cme
+python3 cmeReadMessages.py -c 310 -l 192.168.1.4 -n cmeConfigs/config.xml -b cmeConfigs/templates_FixBinary.xml -s Incremental -f A
+
+
+. /home/ntcstaging/.bashrc; /home/ntcstaging/RiskSystemMDTest/cmeReadMessages.py -e STAGE -v -c 318 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s Incremental -f A &> ./cmeReadMessages.log
+
+
+
+
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessages.py -e STAGE -v -c 318 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s Incremental -f A &> ./cmeReadMessages.log &
+
+
+
+nohup ./cmeSettlements.py -e STAGE -v -c 329 -l 172.22.10.178 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s Incremental -f A &> ./cmeSettlements.log &
+
+
+python /home/ntcstaging/RiskSystemMDTest/cmeReadMessages.py -e STAGE -v -c 318 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s Incremental -f A
+
+
+scp -i ntc-dc-stage-batch-proc ntcstaging@10.96.18.12:/home/ntcstaging/RiskSystemMDTest/messages_snapshot_mbp_all.log ./
+
+
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshotMBO.py -e STAGE -v -c 310 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot-MBO" -f A &
+
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshotMBP.py -e STAGE -v -c 310 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A & > ./cmeReadMessagesSnapshotMBP.log &
+
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py -e STAGE -v -c 310 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A --logfileName cme_messages_snapshot_mbp.log --securityId 10252 --msgId 52 > ./cmeReadMessagesSnapshotMBP.log 2>&1 &
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py -e STAGE -v -c 310 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot-MBO" -f A --logfileName cme_messages_snapshot_mbo.log --securityId 10252 --msgId 53 > ./cmeReadMessagesSnapshotMBO.log 2>&1 &
+
+
+
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py -e STAGE -v -c 316 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A --logfileName cme_messages_snapshot_mbp_316_CME_Globex_Commodity_Futures.log --msgId 52 > ./cmeReadMessagesSnapshotMBP_316.log 2>&1 &
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py -e STAGE -v -c 340 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A --logfileName cme_messages_snapshot_mbp_340_CBOT_Globex_Commodity_Futures.log --msgId 52 > ./cmeReadMessagesSnapshotMBP_340.log 2>&1 &
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py -e STAGE -v -c 360 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A --logfileName cme_messages_snapshot_mbp_360_COMEX_Globex_Futures.log --msgId 52 > ./cmeReadMessagesSnapshotMBP_360.log 2>&1 &
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py -e STAGE -v -c 380 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A --logfileName cme_messages_snapshot_mbp_380_NYMEX_Globex_Emissions_Futures.log --msgId 52 > ./cmeReadMessagesSnapshotMBP_380.log 2>&1 &
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py -e STAGE -v -c 430 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A --logfileName cme_messages_snapshot_mbp_430_BMD_Globex_Futures.log --msgId 52 > ./cmeReadMessagesSnapshotMBP_430.log 2>&1 &
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py -e STAGE -v -c 440 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A --logfileName cme_messages_snapshot_mbp_440_GME_Globex_Futures.log --msgId 52 > ./cmeReadMessagesSnapshotMBP_440.log 2>&1 &
+
+
+pkill -f cmeReadMessagesSnapshot.py
+
+
+grep -oP "\| timestamp : \K[^|]+?(?= \|)" cme_messages_snapshot_mbp_316_CME_Globex_Commodity_Futures.log > cme_messages_snapshot_mbp_316_CME_Globex_Commodity_Futures_timestamps.log
+grep -oP "\| timestamp : \K[^|]+?(?= \|)" cme_messages_snapshot_mbp_340_CBOT_Globex_Commodity_Futures.log > cme_messages_snapshot_mbp_340_CBOT_Globex_Commodity_Futures_timestamps.log
+grep -oP "\| timestamp : \K[^|]+?(?= \|)" cme_messages_snapshot_mbp_360_COMEX_Globex_Futures.log > cme_messages_snapshot_mbp_360_COMEX_Globex_Futures_timestamps.log
+grep -oP "\| timestamp : \K[^|]+?(?= \|)" cme_messages_snapshot_mbp_380_NYMEX_Globex_Emissions_Futures.log > cme_messages_snapshot_mbp_380_NYMEX_Globex_Emissions_Futures_timestamps.log
+grep -oP "\| timestamp : \K[^|]+?(?= \|)" cme_messages_snapshot_mbp_430_BMD_Globex_Futures.log > cme_messages_snapshot_mbp_430_BMD_Globex_Futures_timestamps.log
+grep -oP "\| timestamp : \K[^|]+?(?= \|)" cme_messages_snapshot_mbp_440_GME_Globex_Futures.log > cme_messages_snapshot_mbp_440_GME_Globex_Futures_timestamps.log
+
+
+
+scp -i ~/.ssh/ntc-dc-stage-batch-proc ntcstaging@10.96.18.12:/home/ntcstaging/RiskSystemMDTest/*.zip ./
+
+scp -i ~/.ssh/ntc-dc-prod-exch-gw-mkdt ntcprod@10.96.17.12:~/logs/cme/settlements/cmeSettlements_EQUITY.log ./
+
+scp -i ~/.ssh/ntc-dc-stage-exch-gw-mkdt ntcstaging@10.96.18.12:/home/ntcstaging/RiskSystemMDTest/test_52_48_together.zip ./
+
+
+2026-12-02 03:53:03.500733+00:00
+2026-12-02 04:00:54.553450+00:00
+
+
+
+
+/home/ntcstaging/RiskSystemMDTest/cmeReadMessagesV2.py -e STAGE -v -c 310 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Incremental" -f A --logfileName testV2.log --msgId 48
+
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesV2.py -e STAGE -v -c 310 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Snapshot" -f A --logfileName test_52_48_together_52.log --msgId 52 --securityId 10252 > ./cmeReadMessagesSnapshotMBP_310_52.log 2>&1 &
+
+. /home/ntcstaging/.bashrc; nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesV2.py -e STAGE -v -c 310 -l 172.22.10.177 -n ~/configs/config.xml -b ~/configs/templates_FixBinary.xml -s "Incremental" -f A --logfileName test_52_48_together_48.log --msgId 48 --securityId 10252 > ./cmeReadMessagesSnapshotMBP_310_48.log 2>&1 &

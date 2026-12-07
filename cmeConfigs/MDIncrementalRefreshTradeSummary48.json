@@ -1,0 +1,30 @@
+{
+    "TransactTime": 1796618621219354247,
+    "MatchEventIndicator": [
+        "LastTradeMsg"
+    ],
+    "NoMDEntries": [
+        {
+            "MDEntryPx": {
+                "mantissa": 727925000000000
+            },
+            "MDEntrySize": 1,
+            "SecurityID": 10252,
+            "RptSeq": 2302595,
+            "NumberOfOrders": 2,
+            "AggressorSide": "Buy",
+            "MDUpdateAction": "New",
+            "MDTradeEntryID": 2751902
+        }
+    ],
+    "NoOrderIDEntries": [
+        {
+            "OrderID": 6418168762221,
+            "LastQty": 1
+        },
+        {
+            "OrderID": 6418168762240,
+            "LastQty": 1
+        }
+    ]
+}

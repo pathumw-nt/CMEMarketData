@@ -1,0 +1,268 @@
+# Consuming CME Market Data
+
+This guide describes how to connect to a CME MDP3 multicast market data channel and consume SBE
+messages with the `cmeReadMessagesSnapshot.py` test script.
+
+## Prerequisites
+
+- SSH access to an exchange gateway.
+- Read access to `/home/ntcstaging/configs/config.xml`.
+- Read access to `/home/ntcstaging/configs/templates_FixBinary.xml`.
+- Network connectivity to the CME multicast address for the selected channel and feed.
+- Python 3.11 and the dependencies in `requirements.txt`.
+
+## Environment
+
+The STAGE environment gateway is:
+
+```text
+ntc-dc-stage-exch-gw-mkdt
+```
+
+The PROD environment gateway is:
+
+```text
+ntc-dc-prod-exch-gw-mkdt
+```
+
+Connect using SSH. Check 1Password for the applicable SSH key.
+
+```bash
+ssh <server-address>
+```
+
+The gateway configuration files are under:
+
+```text
+/home/ntcstaging/configs
+```
+
+- `config.xml` contains the multicast connection details for each CME channel.
+- `templates_FixBinary.xml` contains the FIX SBE message schemas used to decode messages.
+
+Both gateways currently use the same market data source configuration. The `STAGE` and `PROD`
+hosts do not currently provide separate market data sources; verify the deployment and environment
+configuration before starting a process in PROD.
+
+## Prepare the Script
+
+Clone the repository on the gateway:
+
+```bash
+git clone https://github.com/pathumw-nt/CMEMarketData
+cd CMEMarketData
+```
+
+Create a virtual environment and install the dependencies:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+The script requires two dependencies:
+
+- `sbe`: decodes FIX SBE messages.
+- `xmltodict`: reads channel connection details from `config.xml`.
+
+## Select a Local Interface
+
+Use this command to list IPv4 interfaces:
+
+```bash
+ip -4 -br addr show
+```
+
+Select the interface that has connectivity to the CME multicast network. In the current example,
+the local interface is:
+
+```text
+172.22.10.177
+```
+
+The interface address must be passed to `-l/--localInterface`. It is the IP address of the gateway
+interface used to join the multicast group, not the CME multicast address.
+
+## Identify the Channel and Feed
+
+Find the required channel, source, feed side, multicast address, and port in `config.xml`.
+
+For example, channel `316` has this Snapshot feed on feed A:
+
+```xml
+<connection id="316SA">
+  <type feed-type="S">Snapshot</type>
+  <protocol>UDP/IP</protocol>
+  <ip>224.0.31.28</ip>
+  <host-ip>205.209.222.88</host-ip>
+  <host-ip>205.209.222.78</host-ip>
+  <port>14316</port>
+  <feed>A</feed>
+</connection>
+```
+
+The script reads this record using:
+
+| Argument | Example | Purpose |
+| --- | --- | --- |
+| `-c/--channel` | `316` | CME channel ID |
+| `-s/--source` | `Snapshot` | Feed type |
+| `-f/--feed` | `A` | Feed A or feed B |
+| `-l/--localInterface` | `172.22.10.177` | Local interface used to join the multicast group |
+
+Supported source values are `Incremental`, `Snapshot`, `Snapshot-MBO`, and `Replay`.
+
+## Run the Script
+
+Run the script with the channel configuration and SBE schema as absolute or shell-resolved paths:
+
+```bash
+source /home/ntcstaging/.bashrc
+
+nohup /home/ntcstaging/RiskSystemMDTest/cmeReadMessagesSnapshot.py \
+  -e STAGE \
+  -v \
+  -c 316 \
+  -l 172.22.10.177 \
+  -n ~/configs/config.xml \
+  -b ~/configs/templates_FixBinary.xml \
+  -s Snapshot \
+  -f A \
+  --msgId 52 \
+  --logfileName cme_messages_snapshot_mbp_316_CME_Globex_Commodity_Futures.log \
+  > cmeReadMessagesSnapshotMBP_316.log 2>&1 &
+```
+
+Before running this command, confirm that `/home/ntcstaging/RiskSystemMDTest` contains the
+script and that `~/configs/config.xml` resolves to
+`/home/ntcstaging/configs/config.xml`.
+
+The command connects to:
+
+- Channel: `316`
+- Source: `Snapshot`
+- Feed: `A`
+- Multicast address: `224.0.31.28`
+- Port: `14316`
+- Template/message ID: `52`
+
+`-j/--msgId` is required. It is the SBE template ID that `handleMessage()` compares against the
+decoded message template ID. Common template IDs used by the existing market data tests include:
+
+| Template ID | SBE template |
+| --- | --- |
+| `46` | `MDIncrementalRefreshBook46` |
+| `48` | `MDIncrementalRefreshTradeSummary48` |
+| `52` | `SnapshotFullRefresh52` |
+| `53` | `SnapshotFullRefreshOrderBook53` |
+
+Use `-t/--templateIds` to filter packets to multiple template IDs before dispatch. Use
+`-i/--securityId` to retain only messages with a matching `SecurityID`.
+
+For example:
+
+```bash
+... -s Snapshot -f A --msgId 53 -t 53 -i 10252
+```
+
+This example decodes the Snapshot feed, dispatches only template `53`, and writes only entries whose
+decoded `SecurityID` is `10252`.
+
+## Output
+
+The script appends matching messages to the file selected by `--logfileName`. Each line includes:
+
+- the template ID;
+- the UTC timestamp at the time the script wrote the entry;
+- the decoded message dictionary.
+
+Example line format:
+
+```text
+templateId: 52 | timestamp : 2026-12-06 10:15:30+00:00 | Message: {...}
+```
+
+The script removes an existing output file before starting, so the log represents the current run
+only. `nohup` keeps the process running after the SSH session disconnects.
+
+The second output file records standard output and standard error:
+
+```text
+cmeReadMessagesSnapshotMBP_316.log
+```
+
+The script uses `-v/--verbose` to add packet sequence numbers, sending times, packet byte counts,
+and multicast join details to standard error.
+
+## Monitoring
+
+List processes to confirm that the script is running:
+
+```bash
+ps -ef | grep cmeReadMessagesSnapshot.py
+```
+
+Check the consumer log:
+
+```bash
+tail -f cmeReadMessagesSnapshotMBP_316.log
+```
+
+Check decoded messages:
+
+```bash
+tail -f cme_messages_snapshot_mbp_316_CME_Globex_Commodity_Futures.log
+```
+
+If `-v` is enabled, the consumer log should show packets being received. If it remains empty, verify
+the interface address, multicast route, channel, source, and feed side.
+
+## Stopping the Script
+
+Find the process ID:
+
+```bash
+ps -ef | grep cmeReadMessagesSnapshot.py
+```
+
+Stop it with `SIGINT` or `SIGTERM`:
+
+```bash
+kill -INT <process-id>
+# or
+kill -TERM <process-id>
+```
+
+The script closes the UDP socket in its `finally` block and prints `Stopping...` when it receives
+the signal.
+
+Do not use `kill -9`; it can prevent the socket's normal shutdown path.
+
+## Troubleshooting
+
+### `No CME <source> connections for channel <channel> feed <feed>`
+
+The `-c`, `-s`, and `-f` values do not match an entry in `config.xml`.
+
+Check:
+
+- the `<channel id="...">` value;
+- the `<type feed-type="...">` value;
+- the `<feed>...</feed>` value.
+
+### The script starts but no messages are logged
+
+Check:
+
+- `-j/--msgId` matches the message template;
+- `-t/--templateIds` excludes the template;
+- `-i/--securityId` is not filtering out the instrument;
+- the selected channel/source/feed combination is active;
+- the gateway has a route to the multicast network;
+- the local interface IP is correct.
+
+### The script cannot open `config.xml` or `templates_FixBinary.xml`
+
+Verify the file paths passed to `-n/--channelsConfig` and `-b/--sbeSchema`. The paths must exist
+and the process user must have read permission.

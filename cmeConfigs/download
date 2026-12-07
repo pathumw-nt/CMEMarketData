@@ -1,0 +1,10 @@
+mkdir -p ~/cmeConfigs
+cd ~/cmeConfigs
+
+curl --fail --ftp-pasv \
+  -o config.xml \
+  ftp://ftp.cmegroup.com/SBEFix/Production/Configuration/config.xml
+
+curl --fail --ftp-pasv \
+  -o templates_FixBinary.xml \
+  ftp://ftp.cmegroup.com/SBEFix/Production/Templates/templates_FixBinary.xml

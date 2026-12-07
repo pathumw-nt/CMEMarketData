@@ -84,6 +84,16 @@ def handleMessage(message, msgId, securityId, schemaFile: str | None = None) -> 
         parsedData = filterBySecurityId(securityId, parsedData, template)
         if parsedData is None:
             return
+    
+    # filter "MDEntryType": "Trade" messages
+    if msgId == 52 and "NoMDEntries" in parsedData:
+        parsedData["NoMDEntries"] = [entry for entry in parsedData["NoMDEntries"] if entry.get("MDEntryType") == "Trade"]
+        if not parsedData["NoMDEntries"]:
+            return
+    elif msgId == 48 and "NoMDEntries" in parsedData:
+        parsedData["NoMDEntries"] = [entry for entry in parsedData["NoMDEntries"] if entry.get("MDEntryType") is not None]
+        if not parsedData["NoMDEntries"]:
+            return
 
     writeMessage(templateId, parsedData)
 

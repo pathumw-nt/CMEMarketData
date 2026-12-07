@@ -1,0 +1,35 @@
+{
+    "LastMsgSeqNumProcessed": 23659016,
+    "TotNumReports": 15,
+    "SecurityID": 10252,
+    "RptSeq": 20064394,
+    "TransactTime": 1796702003417325911,
+    "LastUpdateTime": 1796567286481752587,
+    "TradeDate": 20795,
+    "MDSecurityTradingStatus": "ReadyToTrade",
+    "HighLimitPrice": {
+        "mantissa": 773650000000000
+    },
+    "LowLimitPrice": {
+        "mantissa": 672550000000000
+    },
+    "MaxPriceVariation": {
+        "mantissa": 1000000000000
+    },
+    "NoMDEntries": [
+        {
+            "MDEntryPx": {
+                "mantissa": 724475000000000
+            },
+            "MDEntrySize": 1,
+            "NumberOfOrders": "None",
+            "MDPriceLevel": "None",
+            "TradingReferenceDate": "None",
+            "OpenCloseSettlFlag": "None",
+            "SettlPriceType": [
+                "NullValue"
+            ],
+            "MDEntryType": "Trade"
+        }
+    ]
+}

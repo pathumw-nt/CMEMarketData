@@ -169,6 +169,9 @@ Use `-i/--securityId` to retain only messages with a matching `SecurityID`:
 -j 53 -t 53 -i 10252
 ```
 
+For snapshots, the top-level `SecurityID` is matched. For incremental book messages, only matching
+`NoMDEntries` and their referenced `NoOrderIDEntries` are retained.
+
 ## Output
 
 The script removes an existing output file at startup and appends matching messages to the file
