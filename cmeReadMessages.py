@@ -9,11 +9,13 @@ Example:
 """
 
 import argparse
+from functools import lru_cache
 import os
 import signal
 import socket
 import struct
 import sys
+import xml.etree.ElementTree as ET
 import xmltodict
 import sbe
 from datetime import datetime, timezone
@@ -67,21 +69,23 @@ def createSocket(connection: dict, localInterface: str, verbose: bool = False) -
     return sock
 
 
-def handleMessage(message, msgId, securityId) -> None:
+def handleMessage(message, msgId, securityId, schemaFile: str | None = None) -> None:
     """Hook for message processing. message.header has templateId etc; message.value is the decoded body."""
     templateId = message.header["templateId"]
-    # SnapshotFullRefreshOrderBook53, MDIncrementalRefreshBook46, MDIncrementalRefreshTradeSummary48
+
     if templateId != msgId:
         return
-    """
-    {'LastMsgSeqNumProcessed': 20781783, 'TotNumReports': 15, 'SecurityID': 10252,
-    """
-    if securityId is None:
-        writeMessage(templateId, message.value)
-    else:
-        if message.value.get("SecurityID") != securityId:
+
+    data = message.value
+    template = loadTemplate(templateId, schemaFile)
+    parsedData = parseData(data, template)
+    print(f"Parsed data: {parsedData}")
+    if securityId is not None:
+        parsedData = filterBySecurityId(securityId, parsedData, template)
+        if parsedData is None:
             return
-        writeMessage(templateId, message.value)
+
+    writeMessage(templateId, parsedData)
 
 
 def writeMessage(templateId, entry) -> None:
@@ -90,7 +94,7 @@ def writeMessage(templateId, entry) -> None:
         f.write(f"templateId: {templateId} | timestamp : {datetime.now(timezone.utc)} | Message: {entry}\n")
 
 
-def readMessages(sock: socket.socket, schema: sbe.Schema, templateIds: set | None, verbose: bool = False, securityId: int = None, msgId: int = None) -> None:
+def readMessages(sock: socket.socket, schema: sbe.Schema, templateIds: set | None, verbose: bool = False, securityId: int = None, msgId: int = None, schemaFile: str | None = None) -> None:
     # No packet-sequence dedupe here: the snapshot feed loops continuously, and its packet
     # sequence numbers can repeat each cycle, so skipping "seen" numbers would drop every
     # cycle after the first. (A/B arbitration is only needed when reading both sides.)
@@ -103,6 +107,7 @@ def readMessages(sock: socket.socket, schema: sbe.Schema, templateIds: set | Non
             print(f"packet seq={seqNum} sent={datetime.fromtimestamp(sendTime / 10**9, timezone.utc)} bytes={len(data)}")
 
         offset = HEADER_OFFSET
+        msgCount = 0
         while len(data) > offset:
             messageSize = int.from_bytes(data[offset:offset + MESSAGE_SIZE_OFFSET], byteorder="little", signed=False)
             if messageSize == 0:
@@ -112,7 +117,93 @@ def readMessages(sock: socket.socket, schema: sbe.Schema, templateIds: set | Non
 
             if templateIds and message.header["templateId"] not in templateIds:
                 continue
-            handleMessage(message, msgId, securityId)
+            handleMessage(message, msgId, securityId, schemaFile)
+            msgCount += 1
+        if verbose:
+            print(f"processed {msgCount} messages in packet seq={seqNum}")
+
+
+@lru_cache(maxsize=128)
+def loadTemplate(templateId: int, schemaFile: str | None = None) -> ET.Element:
+    """Load the XML message definition matching templateId from the SBE schema.
+    """
+    if schemaFile is None:
+        schemaFile = os.path.join(os.path.dirname(__file__), "cmeConfigs", "templates_FixBinary.xml")
+
+    root = ET.parse(schemaFile).getroot()
+    for message in root.iter():
+        if message.tag.rsplit("}", 1)[-1] == "message" and message.get("id") == str(templateId):
+            return message
+
+    raise ValueError(f"No template with id {templateId} in SBE schema {schemaFile}")
+
+
+def parseData(data: dict, template: ET.Element) -> dict:
+    """Return decoded data arranged according to the fields and groups in its SBE template."""
+    parsed = {}
+    for element in template:
+        elementType = element.tag.rsplit("}", 1)[-1]
+        name = element.get("name")
+        if not name or name not in data:
+            continue
+
+        if elementType == "field":
+            parsed[name] = data[name]
+        elif elementType == "group":
+            entries = data[name]
+            if not isinstance(entries, list):
+                raise TypeError(f"Expected repeating group {name} to be a list")
+            parsed[name] = [parseData(entry, element) for entry in entries]
+
+    return parsed
+
+
+def filterBySecurityId(securityId: int, data: dict, template: ET.Element) -> dict | None:
+    """Keep a matching top-level instrument or filter repeating entries by SecurityID."""
+    def isSecurityIdField(element: ET.Element) -> bool:
+        return element.tag.rsplit("}", 1)[-1] == "field" and element.get("name") == "SecurityID"
+
+    if any(isSecurityIdField(element) for element in template):
+        return data if data.get("SecurityID") == securityId else None
+
+    securityGroups = [
+        element
+        for element in template
+        if element.tag.rsplit("}", 1)[-1] == "group"
+        and any(isSecurityIdField(child) for child in element)
+    ]
+    if not securityGroups:
+        raise ValueError("Template does not contain a SecurityID field")
+
+    filtered = dict(data)
+    matchedReferences = set()
+    hasMatchingEntry = False
+    for group in securityGroups:
+        groupName = group.get("name")
+        entries = data.get(groupName)
+        if not isinstance(entries, list):
+            continue
+
+        matchingEntries = [
+            (index + 1, entry)
+            for index, entry in enumerate(entries)
+            if entry.get("SecurityID") == securityId
+        ]
+        if matchingEntries:
+            hasMatchingEntry = True
+        filtered[groupName] = [entry for _, entry in matchingEntries]
+        if groupName == "NoMDEntries":
+            matchedReferences.update(index for index, _ in matchingEntries)
+
+    if not hasMatchingEntry:
+        return None
+
+    if matchedReferences and "NoOrderIDEntries" in data:
+        filtered["NoOrderIDEntries"] = [
+            entry for entry in data["NoOrderIDEntries"]
+            if entry.get("ReferenceID") in matchedReferences
+        ]
+    return filtered
 
 
 def main():
@@ -158,7 +249,7 @@ def main():
 
     sock = createSocket(connections[args.source][0], args.localInterface, verbose=args.verbose)
     try:
-        readMessages(sock, schema, set(args.templateIds) if args.templateIds else None, verbose=args.verbose, securityId=args.securityId, msgId=args.msgId)
+        readMessages(sock, schema, set(args.templateIds) if args.templateIds else None, verbose=args.verbose, securityId=args.securityId, msgId=args.msgId, schemaFile=args.sbeSchema)
     except SystemExit:
         print("Stopping...", file=sys.stderr)
     finally:
